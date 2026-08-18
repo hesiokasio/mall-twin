@@ -1,0 +1,10 @@
+{
+  "name": "@mall-twin/mall-twin-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@mall-twin/mall-twin"
+    ]
+  }
+}
