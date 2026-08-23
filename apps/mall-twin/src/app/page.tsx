@@ -1,9 +1,11 @@
 import HeroSection from '../components/features/HeroSection';
+import MallsGallery from '../components/features/MallsGallery';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white overflow-hidden flex flex-col items-center">
+    <main className="bg-[#0a0a0a]">
       <HeroSection />
+      <MallsGallery />
     </main>
   );
 }

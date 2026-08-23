@@ -1,40 +1,45 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import React from 'react';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls, Environment } from '@react-three/drei';
+import Character from './Character';
 
 export default function HeroSection() {
-  const titleRef = useRef(null);
-  const subtitleRef = useRef(null);
-  const mallRef = useRef(null);
-
-  useEffect(() => {
-    // منطق انیمیشن‌های ورود به سایت (GSAP)
-    gsap.fromTo(titleRef.current, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' });
-    gsap.fromTo(subtitleRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
-    gsap.fromTo(mallRef.current, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 1.5, delay: 0.6, ease: 'expo.out' });
-  }, []);
-
   return (
-    <section className="flex flex-col items-center justify-center min-h-screen w-full relative z-10">
-      <div className="text-center mt-10">
-        <h1 ref={titleRef} className="text-5xl md:text-7xl font-bold mb-4 tracking-tight">
-          Tehran Mall Twin
-        </h1>
-        <p ref={subtitleRef} className="text-gray-400 text-lg md:text-xl max-w-lg mx-auto">
-          مجله دیجیتال و راهنمای تعاملی خرید از مال‌های تهران. اسکرول کنید تا وارد شوید...
-        </p>
+    <section className="relative w-full h-screen bg-[#0a0a0a] flex flex-col items-center justify-center overflow-hidden">
+      
+      {/* متن‌های روی شیشه */}
+      <div className="absolute top-20 z-10 text-center pointer-events-none">
+        <h1 className="text-white text-5xl md:text-7xl font-bold mb-4 tracking-wider">Tehran Mall Twin</h1>
+        <p className="text-gray-400 text-lg md:text-xl">مجله دیجیتال و راهنمای تعاملی خرید...</p>
       </div>
 
-      {/* این همون کادر شیشه‌ایه که بعداً طرح لاین‌آرت پاساژ میاد داخلش */}
-      <div 
-        ref={mallRef} 
-        className="mt-12 w-[80vw] h-[50vh] border border-gray-800 rounded-[2rem] bg-gray-900/40 backdrop-blur-md flex items-center justify-center shadow-2xl"
-      >
-        <p className="text-gray-500 animate-pulse text-lg tracking-widest">
-          [ گرافیک Line-Art پاساژ ]
-        </p>
+      {/* استودیوی سه‌بعدی ما */}
+      <div className="relative w-full h-full max-w-7xl">
+        <Canvas camera={{ position: [0, 2, 10], fov: 45 }}>
+          
+          {/* نورپردازی */}
+          <ambientLight intensity={1.2} />
+          <directionalLight position={[5, 5, 5]} intensity={1.5} castShadow />
+          <Environment preset="city" /> {/* این یک انعکاس نوری جذاب روی لباس و مو ایجاد می‌کنه */}
+
+          {/* بازیگر ما که تو فایل قبلی ساختیم */}
+          <Character 
+  position={[0, -3.5, 0]} 
+  scale={[0.02, 0.01, 0.01]} 
+  rotation={[0, Math.PI / 2, 0]} 
+/>
+
+          {/* کنترل با موس (فعلاً گذاشتم تا بتونی کاراکتر رو بچرخونی و تست کنی) */}
+          <OrbitControls 
+            enableZoom={false} 
+            maxPolarAngle={Math.PI / 2} 
+            minPolarAngle={Math.PI / 3} 
+          />
+        </Canvas>
       </div>
+
     </section>
   );
 }
